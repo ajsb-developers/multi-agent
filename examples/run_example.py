@@ -25,8 +25,12 @@ async def main():
         "task": "Explain the benefits of multi-agent systems in AI applications",
         "research_data": "",
         "final_output": "",
+        "database_schema": "",
+        "backend_code": "",
         "frontend_code": "",
         "output_path": "",
+        "database_output_path": "",
+        "backend_output_path": "",
         "project_name": "",
         "next_agent": "researcher",
     }

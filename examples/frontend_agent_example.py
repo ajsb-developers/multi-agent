@@ -39,8 +39,12 @@ async def main():
         "task": task,
         "research_data": "",
         "final_output": "",
+        "database_schema": "",
+        "backend_code": "",
         "frontend_code": "",
         "output_path": "",
+        "database_output_path": "",
+        "backend_output_path": "",
         "project_name": "counter-app",  # Specify project name
         "next_agent": "frontend",
     }

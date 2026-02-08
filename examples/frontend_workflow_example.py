@@ -31,8 +31,12 @@ async def main():
         "task": "Create a responsive task management dashboard with React and Vite. Include features for adding, completing, and deleting tasks with a clean, modern UI.",
         "research_data": "",
         "final_output": "",
+        "database_schema": "",
+        "backend_code": "",
         "frontend_code": "",
         "output_path": "",
+        "database_output_path": "",
+        "backend_output_path": "",
         "project_name": "task-dashboard",  # Optional: specify project name
         "next_agent": "researcher",
     }

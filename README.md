@@ -7,9 +7,13 @@ A multi-agent system built with LangGraph and Claude, demonstrating coordinated 
 This project implements a multi-agent workflow where specialized agents collaborate:
 - **Researcher Agent**: Gathers and analyzes information
 - **Writer Agent**: Creates content based on research findings
+- **Database Agent**: Designs Supabase schemas with RLS policies
+- **Backend Agent**: Generates API code (Express/FastAPI) with Supabase integration
 - **Frontend Agent**: Generates React/Vite applications with modern best practices
 
 The agents communicate through a graph-based workflow managed by LangGraph.
+
+**🚀 New**: Generate complete full-stack web applications with database, backend API, and frontend in one workflow!
 
 **Key Feature**: Agents use markdown-based configuration files for easy customization without code changes. See [Agent Configuration Pattern](docs/AGENT_CONFIG_PATTERN.md) for details.
 
@@ -109,6 +113,50 @@ npm run dev
 ```
 
 For more details, see the [Frontend Agent Documentation](docs/FRONTEND_AGENT.md).
+
+### Full-Stack Development Workflow 🚀
+
+Generate a complete web application with database, backend API, and frontend:
+
+```bash
+python examples/fullstack_workflow_example.py
+```
+
+This executes a complete full-stack development workflow:
+1. The researcher agent analyzes requirements
+2. The database agent designs Supabase schema with RLS policies
+3. The backend agent generates API code (Express or FastAPI)
+4. The frontend agent creates React/Vite application
+5. **Three project directories are automatically created** in `./output/`
+
+Generated structure:
+```
+./output/
+├── project-name-database/     # Supabase migrations & schema
+├── project-name-backend/      # API server (Express/FastAPI)
+└── project-name-frontend/     # React/Vite application
+```
+
+Setup and run:
+```bash
+# 1. Run database migration in Supabase
+# 2. Setup backend
+cd ./output/project-name-backend
+npm install && npm run dev
+
+# 3. Setup frontend
+cd ./output/project-name-frontend
+npm install && npm run dev
+```
+
+**Features**:
+- User authentication (Supabase Auth)
+- Database with Row Level Security
+- RESTful API with validation
+- Modern React UI
+- Production-ready code
+
+For more details, see the [Full-Stack Development Guide](docs/FULLSTACK_DEVELOPMENT.md).
 
 ## Customization
 
