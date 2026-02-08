@@ -1,18 +1,20 @@
 """Writer agent implementation."""
 
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage, SystemMessage
 
+from src.agents.base import BaseAgent
 from src.graph.state import AgentState
 
 
-class WriterAgent:
+class WriterAgent(BaseAgent):
     """Agent responsible for writing content based on research."""
 
     def __init__(self, model_name: str = "claude-3-5-sonnet-20241022"):
-        self.llm = ChatAnthropic(model=model_name, temperature=0.7)
-        self.system_prompt = """You are a writer agent. Your job is to create well-structured, engaging content based on research data.
-Use the research findings to write comprehensive and informative content."""
+        super().__init__(
+            config_file="writer.md",
+            model_name=model_name,
+            temperature=0.7,
+        )
 
     async def write(self, state: AgentState) -> AgentState:
         """Generate written content based on research."""

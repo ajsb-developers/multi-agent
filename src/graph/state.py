@@ -11,4 +11,5 @@ class AgentState(TypedDict):
     task: str
     research_data: str
     final_output: str
+    frontend_code: str
     next_agent: str
