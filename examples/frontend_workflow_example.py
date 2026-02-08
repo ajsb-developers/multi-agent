@@ -32,6 +32,8 @@ async def main():
         "research_data": "",
         "final_output": "",
         "frontend_code": "",
+        "output_path": "",
+        "project_name": "task-dashboard",  # Optional: specify project name
         "next_agent": "researcher",
     }
 
@@ -69,6 +71,17 @@ async def main():
         print(frontend_code)
     else:
         print("No frontend code generated.")
+
+    # Show output path
+    output_path = result.get("output_path", "")
+    if output_path:
+        print(f"\n\n📂 PROJECT LOCATION")
+        print("-" * 80)
+        print(f"Files created in: {output_path}")
+        print("\nTo run the project:")
+        print(f"  cd {output_path}")
+        print("  npm install")
+        print("  npm run dev")
 
     print("\n" + "=" * 80)
     print("Workflow execution completed successfully!")

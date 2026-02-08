@@ -9,7 +9,41 @@ The Frontend Agent:
 - Uses Vite for fast development and optimized builds
 - Follows React best practices and modern patterns
 - Creates responsive, accessible user interfaces
+- **Automatically creates project files on disk** (in `./output/` directory)
 - Provides complete project setup including configuration files
+
+## File Creation
+
+**By default, the Frontend Agent automatically writes generated code to disk.**
+
+- **Output Directory**: `./output/` (configurable)
+- **Project Structure**: Automatically parses generated code and creates proper file structure
+- **Project Naming**: Uses task description or custom name from state
+- **README**: Automatically generates README.md with setup instructions
+
+Example output location:
+```
+./output/task-dashboard/
+├── src/
+│   ├── components/
+│   │   └── TaskList.jsx
+│   ├── App.jsx
+│   └── main.jsx
+├── package.json
+├── vite.config.js
+├── index.html
+└── README.md
+```
+
+To customize the output directory:
+```python
+workflow = create_frontend_workflow(output_dir="./my-projects")
+```
+
+To disable file writing (text output only):
+```python
+workflow = create_frontend_workflow(write_files=False)
+```
 
 ## Configuration
 
@@ -29,7 +63,7 @@ Use the complete frontend development workflow that includes research, specifica
 ```python
 from src.graph.workflow import create_frontend_workflow
 
-workflow = create_frontend_workflow()
+workflow = create_frontend_workflow(output_dir="./output")
 
 initial_state = {
     "messages": [],
@@ -37,11 +71,18 @@ initial_state = {
     "research_data": "",
     "final_output": "",
     "frontend_code": "",
+    "output_path": "",
+    "project_name": "task-dashboard",  # Optional: custom project name
     "next_agent": "researcher",
 }
 
 result = await workflow.ainvoke(initial_state)
-frontend_code = result["frontend_code"]
+
+# Access results
+frontend_code = result["frontend_code"]  # Generated code as text
+output_path = result["output_path"]      # Where files were created
+
+print(f"Project created at: {output_path}")
 ```
 
 **Workflow Steps:**
@@ -56,7 +97,11 @@ Use the Frontend Agent directly for quick code generation:
 ```python
 from src.agents.frontend import FrontendAgent
 
-frontend_agent = FrontendAgent()
+# With file writing (default)
+frontend_agent = FrontendAgent(output_dir="./output", write_files=True)
+
+# Or without file writing (text output only)
+# frontend_agent = FrontendAgent(write_files=False)
 
 state = {
     "messages": [],
@@ -64,11 +109,20 @@ state = {
     "research_data": "",
     "final_output": "",
     "frontend_code": "",
+    "output_path": "",
+    "project_name": "counter-app",
     "next_agent": "frontend",
 }
 
 result = await frontend_agent.develop(state)
-frontend_code = result["frontend_code"]
+
+frontend_code = result["frontend_code"]  # Generated code
+output_path = result["output_path"]      # Project directory
+
+# Run the project
+# cd {output_path}
+# npm install
+# npm run dev
 ```
 
 ## Examples

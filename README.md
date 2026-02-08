@@ -99,6 +99,14 @@ This executes a complete frontend development workflow:
 1. The researcher agent analyzes requirements and gathers technical information
 2. The writer agent creates specifications and documentation
 3. The frontend agent generates React/Vite implementation code
+4. **Files are automatically created** in `./output/` directory
+
+The generated project is ready to run:
+```bash
+cd ./output/task-dashboard
+npm install
+npm run dev
+```
 
 For more details, see the [Frontend Agent Documentation](docs/FRONTEND_AGENT.md).
 

@@ -44,3 +44,6 @@ htmlcov/
 # Misc
 .DS_Store
 *.log
+
+# Generated projects
+output/

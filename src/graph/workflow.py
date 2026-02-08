@@ -41,18 +41,22 @@ def create_workflow():
     return workflow.compile()
 
 
-def create_frontend_workflow():
+def create_frontend_workflow(output_dir: str = "./output", write_files: bool = True):
     """Create and configure the frontend development workflow.
 
     This workflow includes:
     1. Researcher: Analyzes requirements and gathers technical information
     2. Writer: Creates documentation and specifications
     3. Frontend: Generates React/Vite code implementation
+
+    Args:
+        output_dir: Directory to write generated projects (default: ./output)
+        write_files: Whether to automatically write files to disk (default: True)
     """
 
     researcher = ResearcherAgent()
     writer = WriterAgent()
-    frontend = FrontendAgent()
+    frontend = FrontendAgent(output_dir=output_dir, write_files=write_files)
 
     workflow = StateGraph(AgentState)
 
