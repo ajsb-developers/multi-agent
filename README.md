@@ -5,7 +5,7 @@ A multi-agent system built with LangGraph and Claude, demonstrating coordinated 
 ## Overview
 
 This project implements a multi-agent workflow where specialized agents collaborate:
-- **Researcher Agent**: Gathers and analyzes information
+- **Researcher Agent**: Gathers information and provides architectural guidance (tech stack, design decisions, trade-offs)
 - **Writer Agent**: Creates content based on research findings
 - **Database Agent**: Designs Supabase schemas with RLS policies
 - **Backend Agent**: Generates API code (Express/FastAPI) with Supabase integration
@@ -15,7 +15,10 @@ The agents communicate through a graph-based workflow managed by LangGraph.
 
 **🚀 New**: Generate complete full-stack web applications with database, backend API, and frontend in one workflow!
 
-**Key Feature**: Agents use markdown-based configuration files for easy customization without code changes. See [Agent Configuration Pattern](docs/AGENT_CONFIG_PATTERN.md) for details.
+**Key Features**:
+- **Architectural Guidance**: Researcher Agent provides tech stack recommendations, design decisions, and implementation guidance
+- **Markdown Configuration**: Agents use markdown files for easy customization without code changes - see [Agent Configuration Pattern](docs/AGENT_CONFIG_PATTERN.md)
+- **Automatic File Creation**: Generated projects are written to disk with proper structure
 
 ## Project Structure
 
