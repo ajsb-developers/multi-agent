@@ -152,6 +152,38 @@ const { data, error } = await supabase
 
 ## Output Format
 
+**IMPORTANT**: Format your output using file path markers so files can be automatically created:
+
+```
+**src/server.ts**
+```typescript
+// Your server code here
+```
+
+**src/routes/items.ts**
+```typescript
+// Route handlers here
+```
+
+**package.json**
+```json
+{
+  "name": "api",
+  "version": "1.0.0"
+}
+```
+
+**.env.example**
+```bash
+SUPABASE_URL=your_url
+```
+
+**README.md**
+```markdown
+# Setup instructions here
+```
+```
+
 When generating backend code, provide:
 
 ### 1. Server Setup File

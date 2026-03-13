@@ -9,7 +9,7 @@ from src.graph.state import AgentState
 class ResearcherAgent(BaseAgent):
     """Agent responsible for researching topics."""
 
-    def __init__(self, model_name: str = "claude-3-5-sonnet-20241022"):
+    def __init__(self, model_name: str = "claude-opus-4-5-20251101"):
         super().__init__(
             config_file="researcher.md",
             model_name=model_name,

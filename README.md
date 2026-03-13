@@ -161,6 +161,20 @@ npm install && npm run dev
 
 For more details, see the [Full-Stack Development Guide](docs/FULLSTACK_DEVELOPMENT.md).
 
+## Documentation
+
+### Understanding the Workflow
+
+- **[Workflow State Flow](docs/WORKFLOW_STATE_FLOW.md)** - Deep dive into how state flows through agents, including:
+  - How the workflow consumes state (all at once vs piecemeal)
+  - What each agent reads and writes
+  - State accumulation visualization
+  - Why the blackboard pattern is used
+
+- **[Architecture Pattern](docs/ARCHITECTURE_PATTERN.md)** - Explains the Blackboard + DAG architecture
+- **[Researcher Enhancements](docs/RESEARCHER_ENHANCEMENTS.md)** - How the researcher provides architectural guidance
+- **[Full-Stack Development](docs/FULLSTACK_DEVELOPMENT.md)** - Complete guide to generating full-stack apps
+
 ## Customization
 
 ### Agent Configuration Pattern

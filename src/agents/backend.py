@@ -14,7 +14,7 @@ class BackendAgent(BaseAgent):
 
     def __init__(
         self,
-        model_name: str = "claude-3-5-sonnet-20241022",
+        model_name: str = "claude-opus-4-5-20251101",
         output_dir: str = "./output",
         write_files: bool = True,
         framework: str = "express",  # express, fastapi
@@ -125,7 +125,7 @@ Ensure the code is production-ready and follows best practices."""
         else:
             state["backend_output_path"] = ""
 
-        state["next_agent"] = "end"
+        state["next_agent"] = "frontend"
 
         return state
 

@@ -14,7 +14,7 @@ class DatabaseAgent(BaseAgent):
 
     def __init__(
         self,
-        model_name: str = "claude-3-5-sonnet-20241022",
+        model_name: str = "claude-opus-4-5-20251101",
         output_dir: str = "./output",
         write_files: bool = True,
     ):

@@ -74,6 +74,43 @@ project/
 
 ## Output Format
 
+**IMPORTANT**: Format your output using file path markers so files can be automatically created:
+
+```
+**src/App.jsx**
+```jsx
+// Your React component code here
+```
+
+**src/components/Header.jsx**
+```jsx
+// Component code here
+```
+
+**package.json**
+```json
+{
+  "name": "frontend",
+  "version": "1.0.0"
+}
+```
+
+**vite.config.js**
+```javascript
+import { defineConfig } from 'vite'
+```
+
+**.env.example**
+```bash
+VITE_API_URL=http://localhost:3000
+```
+
+**README.md**
+```markdown
+# Setup instructions here
+```
+```
+
 When generating frontend code, provide:
 
 ### 1. Component Files

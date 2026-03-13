@@ -54,7 +54,7 @@ def check_browser_compatibility(feature: str) -> dict:
 class AgentWithTools(BaseAgent):
     """Example agent that uses LLM-callable tools."""
 
-    def __init__(self, model_name: str = "claude-3-5-sonnet-20241022"):
+    def __init__(self, model_name: str = "claude-opus-4-5-20251101"):
         super().__init__(
             config_file="researcher.md",  # Reusing researcher config for demo
             model_name=model_name,
@@ -113,7 +113,7 @@ class ResearcherWithConfigurableTools(BaseAgent):
     def __init__(
         self,
         tools: list = None,
-        model_name: str = "claude-3-5-sonnet-20241022"
+        model_name: str = "claude-opus-4-5-20251101"
     ):
         super().__init__(
             config_file="researcher.md",

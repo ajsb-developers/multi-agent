@@ -130,6 +130,31 @@ USING (
 
 ## Output Format
 
+**IMPORTANT**: Format your output using file path markers so files can be automatically created:
+
+```
+**supabase/migrations/001_initial_schema.sql**
+```sql
+-- Your SQL migration code here
+```
+
+**supabase/seed.sql**
+```sql
+-- Seed data here
+```
+
+**.env.example**
+```bash
+SUPABASE_URL=your_supabase_url
+SUPABASE_ANON_KEY=your_anon_key
+```
+
+**README.md**
+```markdown
+# Setup instructions here
+```
+```
+
 When generating database code, provide:
 
 ### 1. Schema Migration File

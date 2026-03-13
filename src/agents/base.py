@@ -13,7 +13,7 @@ class BaseAgent:
     def __init__(
         self,
         config_file: str,
-        model_name: str = "claude-3-5-sonnet-20241022",
+        model_name: str = "claude-opus-4-5-20251101",
         temperature: float = 0,
     ):
         """Initialize agent with configuration from markdown file.
